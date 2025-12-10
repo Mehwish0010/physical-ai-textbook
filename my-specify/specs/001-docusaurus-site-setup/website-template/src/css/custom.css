@@ -1,0 +1,248 @@
+/**
+ * Physical AI & Humanoid Robotics Textbook
+ * Custom Theme Styles
+ */
+
+/* Import fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+:root {
+  /* Primary Colors - Chrome Silver & Electric Blue */
+  --ifm-color-primary: #0EA5E9;
+  --ifm-color-primary-dark: #0284C7;
+  --ifm-color-primary-darker: #0369A1;
+  --ifm-color-primary-darkest: #075985;
+  --ifm-color-primary-light: #38BDF8;
+  --ifm-color-primary-lighter: #7DD3FC;
+  --ifm-color-primary-lightest: #BAE6FD;
+
+  /* Fonts */
+  --ifm-font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --ifm-font-family-monospace: 'Fira Code', 'Courier New', Consolas, monospace;
+  
+  /* Font Sizes */
+  --ifm-code-font-size: 95%;
+  --ifm-font-size-base: 16px;
+
+  /* Spacing */
+  --ifm-spacing-horizontal: 1.5rem;
+  --ifm-spacing-vertical: 1.5rem;
+
+  /* Other customizations */
+  --ifm-navbar-height: 60px;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+}
+
+/* Dark mode colors - Blueprint theme */
+[data-theme='dark'] {
+  --ifm-color-primary: #38BDF8;
+  --ifm-color-primary-dark: #0EA5E9;
+  --ifm-color-primary-darker: #0284C7;
+  --ifm-color-primary-darkest: #0369A1;
+  --ifm-color-primary-light: #7DD3FC;
+  --ifm-color-primary-lighter: #BAE6FD;
+  --ifm-color-primary-lightest: #E0F2FE;
+
+  /* Blueprint dark backgrounds */
+  --ifm-background-color: #0a0f1e;
+  --ifm-background-surface-color: #0f1929;
+  --ifm-font-color-base: #cbd5e1;
+  --ifm-heading-color: #e4e4e7;
+
+  /* Code blocks */
+  --docusaurus-highlighted-code-line-bg: rgba(14, 165, 233, 0.15);
+
+  /* Cards and surfaces */
+  --ifm-card-background-color: rgba(15, 25, 40, 0.8);
+  --ifm-hover-overlay: rgba(56, 189, 248, 0.1);
+}
+
+/* Custom Styles */
+
+/* Navbar customization - Blueprint style */
+.navbar {
+  box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.3);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+[data-theme='dark'] .navbar {
+  background: linear-gradient(180deg, rgba(10, 15, 30, 0.95) 0%, rgba(10, 26, 43, 0.95) 100%);
+  backdrop-filter: blur(10px);
+}
+
+.navbar__title {
+  font-weight: 700;
+  color: var(--ifm-color-primary);
+  text-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+}
+
+/* Table of contents */
+.table-of-contents {
+  font-size: 0.875rem;
+}
+
+.table-of-contents__link {
+  color: var(--ifm-color-content-secondary);
+}
+
+.table-of-contents__link--active {
+  color: var(--ifm-color-primary);
+  font-weight: 600;
+}
+
+/* Admonitions (callouts) - Blueprint enhanced */
+.admonition {
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  border-left-width: 3px;
+}
+
+[data-theme='dark'] .admonition {
+  background: rgba(15, 25, 40, 0.6);
+  border-color: var(--ifm-color-primary);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2), inset 0 0 15px rgba(56, 189, 248, 0.05);
+}
+
+/* Code blocks - Blueprint enhanced */
+code {
+  border-radius: 4px;
+  padding: 0.2rem 0.4rem;
+}
+
+[data-theme='dark'] code {
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+pre code {
+  padding: 0;
+  border: none;
+}
+
+[data-theme='dark'] pre {
+  background: rgba(10, 15, 30, 0.8);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  box-shadow: inset 0 0 20px rgba(0, 180, 255, 0.05);
+}
+
+/* Accessibility improvements */
+a:focus,
+button:focus {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+/* Responsive images */
+.markdown img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 1rem 0;
+}
+
+/* Module cards on homepage */
+.hero--primary {
+  background: linear-gradient(135deg, var(--ifm-color-primary) 0%, var(--ifm-color-primary-dark) 100%);
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 996px) {
+  :root {
+    --ifm-font-size-base: 15px;
+  }
+  
+  .navbar__title {
+    font-size: 1rem;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  :root {
+    --ifm-font-size-base: 14px;
+    --ifm-spacing-horizontal: 1rem;
+    --ifm-spacing-vertical: 1rem;
+  }
+}
+
+/* Improve readability */
+.markdown {
+  line-height: 1.7;
+}
+
+.markdown > h2 {
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.markdown > h3 {
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Footer enhancements - Blueprint style */
+.footer {
+  padding: 2rem 0;
+  border-top: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+[data-theme='dark'] .footer {
+  background: linear-gradient(180deg, #0a0f1e 0%, #0a1a2b 100%);
+}
+
+.footer__title {
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  color: var(--ifm-color-primary);
+}
+
+/* Blueprint grid overlay for main content */
+[data-theme='dark'] .main-wrapper {
+  position: relative;
+  background: #0a0f1e;
+}
+
+[data-theme='dark'] .main-wrapper::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 180, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 180, 255, 0.02) 1px, transparent 1px);
+  background-size: 50px 50px;
+  opacity: 0.3;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Documentation container */
+[data-theme='dark'] .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Sidebar enhancements */
+[data-theme='dark'] .theme-doc-sidebar-container {
+  background: rgba(10, 15, 30, 0.8);
+  border-right: 1px solid rgba(56, 189, 248, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+/* Links with glow effect */
+[data-theme='dark'] a:hover {
+  text-shadow: 0 0 8px rgba(56, 189, 248, 0.5);
+  transition: text-shadow 0.3s ease;
+}
+
+/* Cards and surfaces */
+[data-theme='dark'] .card {
+  background: rgba(15, 25, 40, 0.8);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), inset 0 0 15px rgba(56, 189, 248, 0.05);
+  transition: all 0.3s ease;
+}
+
+[data-theme='dark'] .card:hover {
+  border-color: rgba(56, 189, 248, 0.5);
+  box-shadow: 0 8px 20px rgba(0, 180, 255, 0.2), inset 0 0 20px rgba(56, 189, 248, 0.1);
+  transform: translateY(-2px);
+}

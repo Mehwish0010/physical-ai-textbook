@@ -1,0 +1,416 @@
+# Docusaurus Configuration Schema
+# Validates docusaurus.config.js structure for the Physical AI Textbook
+
+type: object
+description: Main Docusaurus configuration for site-wide settings
+required:
+  - title
+  - tagline
+  - url
+  - baseUrl
+  - favicon
+  - organizationName
+  - projectName
+  - themeConfig
+  - presets
+
+properties:
+  title:
+    type: string
+    description: Site title displayed in navbar and meta tags
+    example: "Physical AI & Humanoid Robotics"
+    maxLength: 60
+
+  tagline:
+    type: string
+    description: Site tagline/subtitle
+    example: "AI-Native Textbook for Simulation-First Learning"
+    maxLength: 100
+
+  url:
+    type: string
+    format: uri
+    description: Production URL of the website
+    example: "https://username.github.io"
+    pattern: "^https://"
+
+  baseUrl:
+    type: string
+    description: Base path for deployment (GitHub Pages uses /repo-name/)
+    example: "/physical-ai-textbook/"
+    pattern: "^/.*/$"
+
+  favicon:
+    type: string
+    description: Path to favicon file relative to static directory
+    example: "img/favicon.ico"
+
+  organizationName:
+    type: string
+    description: GitHub username or organization
+    example: "mehwish-fatima"
+
+  projectName:
+    type: string
+    description: GitHub repository name
+    example: "physical-ai-textbook"
+
+  onBrokenLinks:
+    type: string
+    enum: [throw, warn, ignore]
+    default: throw
+    description: Behavior when broken links detected
+
+  onBrokenMarkdownLinks:
+    type: string
+    enum: [throw, warn, ignore]
+    default: warn
+
+  i18n:
+    type: object
+    description: Internationalization configuration
+    required:
+      - defaultLocale
+      - locales
+    properties:
+      defaultLocale:
+        type: string
+        enum: [en]
+        description: Default language
+      locales:
+        type: array
+        description: Supported locales
+        items:
+          type: string
+          enum: [en, ur]
+        minItems: 1
+      localeConfigs:
+        type: object
+        description: Per-locale configuration
+        properties:
+          en:
+            type: object
+            properties:
+              label:
+                type: string
+                example: "English"
+              direction:
+                type: string
+                enum: [ltr]
+          ur:
+            type: object
+            properties:
+              label:
+                type: string
+                example: "اردو"
+              direction:
+                type: string
+                enum: [rtl]
+              htmlLang:
+                type: string
+                example: "ur-PK"
+
+  presets:
+    type: array
+    description: Docusaurus presets (plugins + themes)
+    minItems: 1
+    items:
+      type: array
+      items:
+        - type: string
+          enum: ["@docusaurus/preset-classic"]
+        - type: object
+          properties:
+            docs:
+              type: object
+              description: Documentation plugin configuration
+              properties:
+                sidebarPath:
+                  type: string
+                  description: Path to sidebars config
+                  example: "./sidebars.js"
+                editUrl:
+                  type: string
+                  format: uri
+                  description: GitHub edit URL prefix
+                  example: "https://github.com/username/repo/edit/main/"
+                showLastUpdateTime:
+                  type: boolean
+                  default: true
+                showLastUpdateAuthor:
+                  type: boolean
+                  default: true
+            blog:
+              oneOf:
+                - type: boolean
+                  const: false
+                - type: object
+              description: Blog plugin configuration (disabled for textbook)
+            theme:
+              type: object
+              description: Theme configuration
+              properties:
+                customCss:
+                  type: string
+                  description: Path to custom CSS
+                  example: "./src/css/custom.css"
+
+  themeConfig:
+    type: object
+    description: Theme-specific configuration
+    required:
+      - navbar
+      - footer
+      - prism
+    properties:
+      colorMode:
+        type: object
+        description: Dark/light mode settings
+        properties:
+          defaultMode:
+            type: string
+            enum: [light, dark]
+            default: light
+          disableSwitch:
+            type: boolean
+            default: false
+          respectPrefersColorScheme:
+            type: boolean
+            default: true
+            description: Use OS preference for initial theme
+
+      navbar:
+        type: object
+        description: Top navigation bar configuration
+        required:
+          - title
+          - logo
+          - items
+        properties:
+          title:
+            type: string
+            description: Text displayed next to logo
+            example: "Physical AI Textbook"
+          logo:
+            type: object
+            required:
+              - alt
+              - src
+            properties:
+              alt:
+                type: string
+                description: Logo alt text for accessibility
+              src:
+                type: string
+                description: Path to logo image (light mode)
+                example: "img/logo.svg"
+              srcDark:
+                type: string
+                description: Path to logo image (dark mode)
+                example: "img/logo-dark.svg"
+          items:
+            type: array
+            description: Navbar items (links, dropdowns, search)
+            items:
+              type: object
+              properties:
+                type:
+                  type: string
+                  enum: [docSidebar, localeDropdown, search, dropdown, html, custom]
+                label:
+                  type: string
+                  description: Display text for link
+                position:
+                  type: string
+                  enum: [left, right]
+                href:
+                  type: string
+                  format: uri
+                  description: External link URL
+                to:
+                  type: string
+                  description: Internal route
+
+      footer:
+        type: object
+        description: Footer configuration
+        required:
+          - style
+          - links
+          - copyright
+        properties:
+          style:
+            type: string
+            enum: [dark, light]
+          links:
+            type: array
+            description: Footer link columns
+            items:
+              type: object
+              properties:
+                title:
+                  type: string
+                  description: Column header
+                items:
+                  type: array
+                  description: Links in this column
+                  items:
+                    type: object
+                    required:
+                      - label
+                    properties:
+                      label:
+                        type: string
+                      to:
+                        type: string
+                        description: Internal route
+                      href:
+                        type: string
+                        format: uri
+                        description: External URL
+          copyright:
+            type: string
+            description: Copyright notice (HTML allowed)
+            example: "Copyright © 2025 Mehwish Fatima. Built with Docusaurus."
+
+      prism:
+        type: object
+        description: Syntax highlighting configuration
+        required:
+          - theme
+          - darkTheme
+        properties:
+          theme:
+            type: object
+            description: Light mode code theme
+          darkTheme:
+            type: object
+            description: Dark mode code theme
+          additionalLanguages:
+            type: array
+            description: Additional languages beyond default JS/TS
+            items:
+              type: string
+              enum: [python, bash, yaml, json, cpp, rust, xml, markdown]
+            example: [python, bash, yaml, json]
+
+      algolia:
+        type: object
+        description: Algolia DocSearch configuration (if approved)
+        required:
+          - appId
+          - apiKey
+          - indexName
+        properties:
+          appId:
+            type: string
+            description: Algolia application ID
+          apiKey:
+            type: string
+            description: Algolia search API key (public)
+          indexName:
+            type: string
+            description: Algolia index name
+          contextualSearch:
+            type: boolean
+            default: true
+            description: Enable locale and version-based search
+
+      metadata:
+        type: array
+        description: Global meta tags
+        items:
+          type: object
+          properties:
+            name:
+              type: string
+              description: Meta tag name attribute
+            content:
+              type: string
+              description: Meta tag content
+            property:
+              type: string
+              description: Open Graph property attribute
+
+  plugins:
+    type: array
+    description: Additional Docusaurus plugins
+    items:
+      oneOf:
+        - type: string
+          description: Plugin package name
+        - type: array
+          description: Plugin with options [name, config]
+
+examples:
+  - title: "Physical AI & Humanoid Robotics"
+    tagline: "AI-Native Textbook for Simulation-First Learning"
+    url: "https://mehwish-fatima.github.io"
+    baseUrl: "/physical-ai-textbook/"
+    favicon: "img/favicon.ico"
+    organizationName: "mehwish-fatima"
+    projectName: "physical-ai-textbook"
+    onBrokenLinks: "throw"
+    onBrokenMarkdownLinks: "warn"
+    i18n:
+      defaultLocale: "en"
+      locales: ["en", "ur"]
+      localeConfigs:
+        en:
+          label: "English"
+          direction: "ltr"
+        ur:
+          label: "اردو"
+          direction: "rtl"
+          htmlLang: "ur-PK"
+    presets:
+      - - "@docusaurus/preset-classic"
+        - docs:
+            sidebarPath: "./sidebars.js"
+            editUrl: "https://github.com/mehwish-fatima/physical-ai-textbook/edit/main/"
+            showLastUpdateTime: true
+            showLastUpdateAuthor: true
+          blog: false
+          theme:
+            customCss: "./src/css/custom.css"
+    themeConfig:
+      colorMode:
+        defaultMode: "light"
+        disableSwitch: false
+        respectPrefersColorScheme: true
+      navbar:
+        title: "Physical AI Textbook"
+        logo:
+          alt: "Physical AI Logo"
+          src: "img/logo.svg"
+          srcDark: "img/logo-dark.svg"
+        items:
+          - type: "docSidebar"
+            sidebarId: "tutorialSidebar"
+            position: "left"
+            label: "Modules"
+          - type: "localeDropdown"
+            position: "right"
+          - href: "https://github.com/mehwish-fatima/physical-ai-textbook"
+            label: "GitHub"
+            position: "right"
+      footer:
+        style: "dark"
+        links:
+          - title: "Modules"
+            items:
+              - label: "Module 1: Intro to Physical AI"
+                to: "/docs/module-01-intro-physical-ai"
+              - label: "Module 2: ROS 2 Fundamentals"
+                to: "/docs/module-02-ros2-fundamentals"
+          - title: "License"
+            items:
+              - label: "Code: MIT License"
+                href: "https://opensource.org/licenses/MIT"
+              - label: "Content: CC-BY-NC"
+                href: "https://creativecommons.org/licenses/by-nc/4.0/"
+        copyright: "Copyright © 2025 Mehwish Fatima. Built with Docusaurus."
+      prism:
+        theme: "github"
+        darkTheme: "dracula"
+        additionalLanguages: ["python", "bash", "yaml", "json"]

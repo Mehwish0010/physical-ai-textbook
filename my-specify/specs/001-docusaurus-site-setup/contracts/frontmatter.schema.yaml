@@ -1,0 +1,285 @@
+# Chapter Frontmatter Schema
+# Validates YAML frontmatter in Markdown chapter files
+
+type: object
+description: Metadata schema for chapter Markdown files
+required:
+  - id
+  - title
+  - description
+  - sidebar_position
+
+properties:
+  id:
+    type: string
+    description: Unique chapter identifier within module
+    pattern: "^chapter-[0-9]{2}$"
+    example: "chapter-01"
+    minLength: 10
+    maxLength: 12
+
+  title:
+    type: string
+    description: Chapter display title
+    minLength: 5
+    maxLength: 80
+    example: "What is Physical AI?"
+
+  description:
+    type: string
+    description: Brief chapter summary for SEO and previews
+    minLength: 50
+    maxLength: 160
+    example: "Introduction to Physical AI concepts and their real-world applications in robotics and autonomous systems."
+
+  sidebar_position:
+    type: integer
+    description: Order in sidebar (1-based index)
+    minimum: 1
+    maximum: 99
+    example: 1
+
+  keywords:
+    type: array
+    description: SEO keywords for search optimization
+    items:
+      type: string
+      minLength: 2
+      maxLength: 30
+    minItems: 3
+    maxItems: 10
+    uniqueItems: true
+    example:
+      - physical ai
+      - humanoid robotics
+      - embodied intelligence
+
+  lastUpdated:
+    type: string
+    format: date
+    description: Last modification date (ISO 8601)
+    pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    example: "2025-12-08"
+
+  author:
+    type: string
+    description: Chapter author name
+    default: "Mehwish Fatima"
+    maxLength: 50
+    example: "Mehwish Fatima"
+
+  estimatedMinutes:
+    type: integer
+    description: Expected reading time in minutes
+    minimum: 5
+    maximum: 60
+    example: 15
+
+  difficulty:
+    type: string
+    description: Complexity level for students
+    enum:
+      - beginner
+      - intermediate
+      - advanced
+    example: "beginner"
+
+  prerequisites:
+    type: array
+    description: Chapter IDs that should be completed first
+    items:
+      type: string
+      pattern: "^(module-[0-9]{2}-[a-z-]+/)?chapter-[0-9]{2}$"
+    uniqueItems: true
+    example:
+      - "module-01-intro-physical-ai/chapter-01"
+
+  image:
+    type: string
+    description: Featured image for social sharing (Open Graph)
+    pattern: "^/img/.*\\.(png|jpg|jpeg|svg)$"
+    example: "/img/chapters/physical-ai-overview.png"
+
+  tags:
+    type: array
+    description: Categorical tags for content organization
+    items:
+      type: string
+      enum:
+        - robotics
+        - ai
+        - simulation
+        - ros2
+        - gazebo
+        - isaac-sim
+        - jetson
+        - theory
+        - practical
+        - tutorial
+    uniqueItems: true
+    maxItems: 5
+    example:
+      - robotics
+      - ai
+      - theory
+
+  draft:
+    type: boolean
+    description: Hide chapter from production build if true
+    default: false
+
+  unlisted:
+    type: boolean
+    description: Exclude from sidebar but accessible via direct link
+    default: false
+
+  custom_edit_url:
+    type: string
+    format: uri
+    description: Override default GitHub edit URL for this chapter
+    pattern: "^https://github\\.com/.*"
+    example: "https://github.com/username/repo/edit/main/docs/module-01/chapter-01.md"
+
+  hide_title:
+    type: boolean
+    description: Hide page title in rendered output
+    default: false
+
+  hide_table_of_contents:
+    type: boolean
+    description: Hide right-side TOC for this chapter
+    default: false
+
+examples:
+  # Example 1: Basic beginner chapter
+  - id: "chapter-01"
+    title: "What is Physical AI?"
+    description: "Introduction to Physical AI concepts and their real-world applications in robotics and autonomous systems."
+    sidebar_position: 1
+    keywords:
+      - physical ai
+      - humanoid robotics
+      - embodied intelligence
+      - autonomous systems
+    lastUpdated: "2025-12-08"
+    author: "Mehwish Fatima"
+    estimatedMinutes: 15
+    difficulty: "beginner"
+    tags:
+      - robotics
+      - ai
+      - theory
+
+  # Example 2: Advanced chapter with prerequisites
+  - id: "chapter-05"
+    title: "Advanced ROS 2 Navigation Stack"
+    description: "Deep dive into the ROS 2 Navigation2 stack for autonomous mobile robot navigation with obstacle avoidance."
+    sidebar_position: 5
+    keywords:
+      - ros2
+      - navigation
+      - slam
+      - path planning
+    lastUpdated: "2025-12-08"
+    author: "Mehwish Fatima"
+    estimatedMinutes: 45
+    difficulty: "advanced"
+    prerequisites:
+      - "module-02-ros2-fundamentals/chapter-01"
+      - "module-02-ros2-fundamentals/chapter-02"
+      - "module-02-ros2-fundamentals/chapter-04"
+    image: "/img/chapters/ros2-navigation.png"
+    tags:
+      - ros2
+      - practical
+      - tutorial
+
+  # Example 3: Draft chapter (work in progress)
+  - id: "chapter-03"
+    title: "Sensor Fusion for Humanoid Robots"
+    description: "Combining data from multiple sensors (cameras, LiDAR, IMU) for robust perception in humanoid robotics."
+    sidebar_position: 3
+    keywords:
+      - sensor fusion
+      - perception
+      - computer vision
+    lastUpdated: "2025-12-08"
+    author: "Mehwish Fatima"
+    estimatedMinutes: 30
+    difficulty: "intermediate"
+    draft: true
+    tags:
+      - robotics
+      - theory
+      - practical
+
+validation_rules:
+  chapter_id:
+    - Must match file name (chapter-01.md → id: chapter-01)
+    - Must use two-digit numbering (01, 02, ... 99)
+    - Must be unique within module directory
+
+  title:
+    - Should be a question or descriptive phrase
+    - Avoid generic titles like "Introduction" (use "Introduction to {Topic}")
+    - Use sentence case, not title case
+
+  description:
+    - Must be 50-160 characters for optimal SEO meta description length
+    - Should be a complete sentence or two
+    - Avoid starting with "This chapter..." (be direct)
+    - Include primary keyword naturally
+
+  keywords:
+    - Use lowercase for consistency
+    - Separate multi-word keywords with spaces (not hyphens)
+    - Prioritize student search terms over technical jargon
+    - Minimum 3, maximum 10 keywords
+
+  sidebar_position:
+    - Must be unique within module
+    - Should be sequential (1, 2, 3, ...) with no gaps
+    - Lower numbers appear first in navigation
+
+  prerequisites:
+    - Must reference existing chapter IDs
+    - Include module prefix if prerequisite is from different module
+    - Order prerequisites logically (foundational concepts first)
+
+  difficulty:
+    - Beginner: No prior knowledge required
+    - Intermediate: Assumes understanding of earlier chapters
+    - Advanced: Requires substantial background knowledge
+
+  tags:
+    - Use predefined enum values only
+    - Combine content type (theory/practical/tutorial) with domain (robotics/ai/etc.)
+    - Maximum 5 tags to avoid over-categorization
+
+best_practices:
+  - Always include lastUpdated when modifying content
+  - Set estimatedMinutes based on actual reading time (use tools like Hemingway Editor)
+  - Use draft: true for incomplete chapters to hide from production
+  - Add prerequisites liberally to guide learning path
+  - Include image for high-value chapters (social sharing, visual appeal)
+  - Test description length in Google SERP preview tools
+  - Keep frontmatter alphabetically sorted for consistency
+
+accessibility_considerations:
+  - Title should be descriptive for screen readers (avoid "Chapter 1")
+  - Description should summarize content value, not structure
+  - Keywords should include disability-friendly terminology if relevant
+
+seo_optimization:
+  - Include primary keyword in title
+  - Use primary keyword in description (but naturally)
+  - Target long-tail keywords (e.g., "ros2 navigation stack tutorial" vs. "navigation")
+  - Description should entice clicks in search results
+
+errors_to_avoid:
+  - Missing required fields (id, title, description, sidebar_position)
+  - Duplicate sidebar_position values in same module
+  - Description shorter than 50 chars (poor SEO) or longer than 160 (truncated)
+  - Incorrect chapter ID format (chapter-1 instead of chapter-01)
+  - Keywords with hyphens (use spaces: "physical ai" not "physical-ai")
+  - Empty arrays (keywords, tags, prerequisites)
