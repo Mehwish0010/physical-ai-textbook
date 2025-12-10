@@ -1,0 +1,13 @@
+{
+  "label": "Module 4: Hardware Deployment with NVIDIA Jetson",
+  "position": 5,
+  "link": {
+    "type": "generated-index",
+    "description": "Deploy AI models on NVIDIA Jetson hardware for real-world robotics.",
+    "slug": "/module-04-jetson-deployment"
+  },
+  "customProps": {
+    "icon": "/img/module-icons/jetson.svg",
+    "estimatedHours": 14
+  }
+}

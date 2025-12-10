@@ -1,0 +1,13 @@
+{
+  "label": "Module 2: ROS 2 Fundamentals",
+  "position": 3,
+  "link": {
+    "type": "generated-index",
+    "description": "Learn Robot Operating System 2 for robotics development.",
+    "slug": "/module-02-ros2-fundamentals"
+  },
+  "customProps": {
+    "icon": "/img/module-icons/ros2.svg",
+    "estimatedHours": 15
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "label": "Module 3: Simulation-First Learning",
+  "position": 4,
+  "link": {
+    "type": "generated-index",
+    "description": "Master Gazebo and NVIDIA Isaac Sim for robotics simulation.",
+    "slug": "/module-03-simulation-learning"
+  },
+  "customProps": {
+    "icon": "/img/module-icons/simulation.svg",
+    "estimatedHours": 18
+  }
+}

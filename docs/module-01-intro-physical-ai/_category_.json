@@ -1,0 +1,19 @@
+{
+  "label": "Module 1: Introduction to Physical AI",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "description": "Foundational concepts of Physical AI, humanoid robotics, and the integration of AI with the physical world.",
+    "slug": "/module-01-intro-physical-ai"
+  },
+  "customProps": {
+    "icon": "/img/module-icons/physical-ai.svg",
+    "estimatedHours": 12,
+    "learningObjectives": [
+      "Understand the fundamentals of Physical AI",
+      "Identify key components of humanoid robotic systems",
+      "Recognize real-world applications of Physical AI",
+      "Grasp ethical considerations in robotics development"
+    ]
+  }
+}
